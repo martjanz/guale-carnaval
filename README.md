@@ -2,6 +2,8 @@
 
 Archivo de temáticas, ganadoras, reinas y premios por rubro, de 1978 a 2026.
 
+**Ver la web:** https://martjanz.github.io/guale-carnaval/
+
 - `index.html`: la web, sin dependencias ni compilación. Se abre directo en el navegador.
 - `datos.js`: todos los datos, con las fuentes y notas de cada edición. Para corregir o completar algo, se edita acá.
 - `tests/`: comparan los datos con Wikipedia, el blog y extractos de prensa. Se corren con `node --test`.
