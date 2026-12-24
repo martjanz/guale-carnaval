@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- Espaldar de plumas con los colores de las cinco comparsas -->
+<rect width="64" height="64" rx="14" fill="#2a0b30"/>
+<g transform="translate(32 32) scale(.78) translate(-32 -32.5)">
+<g transform="rotate(-50 32 53)"><path d="M32 53C25 38 20 22 24 11Q32 1 40 11C44 22 39 38 32 53Z" fill="#74cdf5"/><ellipse cx="32" cy="17" rx="4.2" ry="7" fill="#fff"/></g>
+<g transform="rotate(50 32 53)"><path d="M32 53C25 38 20 22 24 11Q32 1 40 11C44 22 39 38 32 53Z" fill="#08080c" stroke="#3f7bff" stroke-width="1.5"/><ellipse cx="32" cy="17" rx="4.2" ry="7" fill="#3f7bff"/></g>
+<g transform="rotate(-25 32 53)"><path d="M32 53C25 38 20 22 24 11Q32 1 40 11C44 22 39 38 32 53Z" fill="#1f5fe0"/><ellipse cx="32" cy="17" rx="4.2" ry="7" fill="#fff"/></g>
+<g transform="rotate(25 32 53)"><path d="M32 53C25 38 20 22 24 11Q32 1 40 11C44 22 39 38 32 53Z" fill="#f7b718"/><ellipse cx="32" cy="17" rx="4.2" ry="7" fill="#000"/></g>
+<g transform="rotate(0 32 53)"><path d="M32 53C25 38 20 22 24 11Q32 1 40 11C44 22 39 38 32 53Z" fill="#f0323a"/><ellipse cx="32" cy="17" rx="4.2" ry="7" fill="#000"/></g>
+<circle cx="32" cy="53" r="7" fill="#ffe45c"/>
+</g>
+</svg>

@@ -104,3 +104,11 @@ test('cada comparsa usa sus colores y los textos se leen (contraste 4,5 o más)'
     for (const [a, b] of [[v.c, raiz.bg], [v.c, raiz.alt], [v.t, v.f]]) assert.ok(contraste(a, b) >= 4.5, `${k}: ${a} sobre ${b} da ${contraste(a, b).toFixed(2)}`);
   }
 });
+test('el ícono existe y lleva los colores de las cinco comparsas', () => {
+  const raiz = path.join(__dirname, '..'), html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+  const iconos = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(iconos.length, 2);
+  for (const i of iconos) assert.ok(fs.existsSync(path.join(raiz, i)), i);
+  const svg = fs.readFileSync(path.join(raiz, 'favicon.svg'), 'utf8');
+  for (const k in D.comparsas) for (const c of html.match(new RegExp(`\\[data-c=${k}\\]\\{[^}]*--f:(#\\w+);--s:(#\\w+)`)).slice(1)) assert.ok(svg.includes(`"${c}"`), `${k}: ${c}`);
+});
