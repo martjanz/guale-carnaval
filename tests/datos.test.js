@@ -83,3 +83,24 @@ test('los pendientes aparecen cuando falta el dato y se van al cargarlo', () => 
   assert.deepEqual(D.pendientes(ed(2021)), {temas: [], dir: [], pts: [], rubros: []});
   assert.deepEqual(D.pendientes(ed(1979)).rubros, []);
 });
+test('cada comparsa usa sus colores y los textos se leen (contraste 4,5 o más)', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const vars = b => Object.fromEntries([...b.matchAll(/--(\w+):(#\w+)/g)].map(m => [m[1], m[2]]));
+  const raiz = vars(html.match(/:root\{([^}]*)\}/)[1]);
+  const rgb = h => (h.length === 4 ? [...h.slice(1)].map(x => x + x) : h.slice(1).match(/../g)).map(x => parseInt(x, 16));
+  const luz = h => rgb(h).map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+  const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const nombre = h => {
+    const [r, g, b] = rgb(h), max = Math.max(r, g, b), min = Math.min(r, g, b);
+    if (max < 30) return 'negro'; if (min > 240) return 'blanco';
+    const d = max - min, t = 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+    return t < 15 || t > 345 ? 'rojo' : t < 60 ? 'dorado' : t > 185 && t < 210 ? 'celeste' : t > 210 && t < 240 ? 'azul' : 'otro';
+  };
+  const esperado = {M: ['rojo', 'negro'], A: ['dorado', 'negro'], O: ['azul', 'blanco'], P: ['celeste', 'blanco'], K: ['negro', 'azul']};
+  assert.deepEqual(Object.keys(esperado).sort(), Object.keys(D.comparsas).sort());
+  for (const k in esperado) {
+    const v = vars(html.match(new RegExp(`\\[data-c=${k}\\]\\{([^}]*)\\}`))[1]);
+    assert.deepEqual([nombre(v.f), nombre(v.s)], esperado[k], k);
+    for (const [a, b] of [[v.c, raiz.bg], [v.c, raiz.alt], [v.t, v.f]]) assert.ok(contraste(a, b) >= 4.5, `${k}: ${a} sobre ${b} da ${contraste(a, b).toFixed(2)}`);
+  }
+});
