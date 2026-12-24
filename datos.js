@@ -2,6 +2,7 @@
 // Cada edición: y año · g ganadora · temas · dir directores · pts puntaje final · pos orden cuando no hay puntaje
 // Para completar un dato: agregarlo a su edición y sumar la fuente en “fuentes” y en “f”. Ver ejemplos en README.md.
 // reina [comparsa, nombre] · premios [{r rubro, g [[comparsa, quién, puntos]]}] · sobre (de qué iba) · notas · f fuentes
+// sinRubros: edición de la que no se esperan premios por rubro (1978 a 1980)
 const DATOS = {
 actualizado: '24 de diciembre de 2026',
 comparsas: {
@@ -86,9 +87,9 @@ fuentes: {
   tem26: ['El Día: las temáticas de 2026', 'https://www.eldiaonline.com/una-por-una-las-tematicas-de-las-cuatro-comparsas-que-animaran-la-edicion-2026-del-carnaval-del-pais'],
 },
 ediciones: [
-{y:1978, g:'P', barrial:1, temas:{P:'Fantasía tropical'}, dir:{P:'Mirta Rodríguez de Larrivey y María Rosa Rodríguez de Arakaki'}, reina:['P','Elda Ruano'], f:['wiki','max13','copas']},
-{y:1979, g:'P', barrial:1, temas:{P:'Ritmo y alegría, espíritu del carnaval'}, dir:{P:'Mirta Rodríguez de Larrivey y María Rosa Rodríguez de Arakaki'}, reina:['Guardia de Honor','Silvina Gastaldi'], notas:['Primer corso organizado por la comisión de instituciones y con entrada paga.'], f:['wiki','max13','rivas','copas']},
-{y:1980, g:'P', barrial:1, temas:{P:'Varieté'}, dir:{P:'Mirta Rodríguez de Larrivey y María Rosa Rodríguez de Arakaki'}, reina:['Club 1.º de Mayo','Diana Nemec'], notas:['O’Bahía se presentó por primera vez este año. No encontramos el tema que llevó.'], f:['wiki','max13','rivas','copas']},
+{y:1978, g:'P', sinRubros:1, temas:{P:'Fantasía tropical'}, dir:{P:'Mirta Rodríguez de Larrivey y María Rosa Rodríguez de Arakaki'}, reina:['P','Elda Ruano'], notas:['Título discutido: este corso fue anterior al primero que organizó la Comisión de Carnaval, y hay quienes cuentan el carnaval moderno recién desde 1980.','Papelitos había competido como comparsa infantil en 1977. Según Gustavo Rivas, en 1978 sumó integrantes mayores, se presentó en la categoría mayor y ganó.'], f:['wiki','max13','rivas','copas']},
+{y:1979, g:'P', sinRubros:1, temas:{P:'Ritmo y alegría, espíritu del carnaval'}, dir:{P:'Mirta Rodríguez de Larrivey y María Rosa Rodríguez de Arakaki'}, reina:['Guardia de Honor','Silvina Gastaldi'], notas:['Primer corso organizado por la comisión de instituciones y con entrada paga.','Título discutido: hay quienes cuentan el carnaval moderno recién desde 1980 y no lo suman. Gustavo Rivas ubica la creación de la Comisión en 1978 y a Papelitos como ganadora de la categoría mayor en 1979.'], f:['wiki','max13','rivas','copas']},
+{y:1980, g:'P', sinRubros:1, temas:{P:'Varieté'}, dir:{P:'Mirta Rodríguez de Larrivey y María Rosa Rodríguez de Arakaki'}, reina:['Club 1.º de Mayo','Diana Nemec'], notas:['O’Bahía se presentó por primera vez este año. No encontramos el tema que llevó.'], f:['wiki','max13','rivas','copas']},
 {y:1981, g:'M', temas:{M:'El despertar de Marí Marí',P:'Papelitos Circus Show',O:'Noche de carnaval en Broadway',A:'Folies Bergère',K:'Las mil y una noches'}, dir:{M:'Nélita Bermúdez de Irigoyen'}, reina:['P','María Martha Oppen'], notas:['Kamarr compitió y ganó en una categoría inferior, la de grupos carnavalescos.'], f:['wiki','temas','rivas']},
 {y:1982, g:'M', temas:{M:'La leyenda de Victoria Regia',P:'Brazil, meu Brazil',K:'Baile del imperio de Brasil',O:'Fracumba',A:'Pasatiempos'}, dir:{M:'Nélita Bermúdez de Irigoyen'}, reina:['O','Flavia Ríos'], f:['wiki','temas','copas']},
 {y:1983, g:'P', temas:{P:'Faraones del Nilo',K:'El reino de Tailandia',M:'Una noche en Las Vegas',O:'Saudades',A:'México'}, dir:{P:'Pedro “el Negro” González, Aurelio Gómez y Mirta Rodríguez de Larrivey',K:'José Luis Gestro'}, reina:['Mascarada','Alicia Patricia Otero'], notas:['Gestro tenía 18 años cuando dirigió Kamarr. Al año siguiente pasó a Marí Marí.'], f:['gestro','wiki','temas','max13','copas']},
@@ -138,11 +139,16 @@ ediciones: [
 ],
 // Rubros que se muestran como “pendiente” mientras no tengan ganador cargado.
 rubrosBase: ['Batucada','Pasista','Música','Portabanderas','Traje de fantasía'],
+// Títulos de una comparsa: el total y los ganados desde 1980, porque 1978 y 1979 están en discusión.
+titulos(k) {
+  const g = this.ediciones.filter(e => e.g === k);
+  return {total: g.length, desde1980: g.filter(e => e.y >= 1980).length};
+},
 // Lo que falta en una edición. Se calcula solo: al cargar el dato arriba, deja de figurar.
 pendientes(e) {
   const ks = Object.keys(e.temas), falta = o => ks.filter(k => !o?.[k]);
   if (e.suspendida) return {temas: [], dir: [], pts: [], rubros: []};
   return {temas: falta(e.temas), dir: falta(e.dir), pts: falta(e.pts),
-    rubros: e.barrial ? [] : this.rubrosBase.filter(r => !(e.premios || []).some(p => p.r === r))};
+    rubros: e.sinRubros ? [] : this.rubrosBase.filter(r => !(e.premios || []).some(p => p.r === r))};
 }};
 if (typeof module !== 'undefined') module.exports = DATOS;
