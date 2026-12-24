@@ -1,0 +1,16 @@
+2004 | pts | M=154.5 O=144.5 A=120.5 | nac04 | logró 154,50 puntos contra 144,50 de O Bahía del club Pescadores, y 120,50 de la comparsa Ará Yeví
+2005 | pts | O=195.5 K=189 | ib05 | La formación alcanzó 195.50 puntos y venció por poco a Kamarr, que era la gran candidata y que apenas alcanzó los 189 votos
+2011 | pts | M=199.5 A=171.5 K=170 | inf11 | terminó con 199,5 puntos, Ará Yeví con 171,5 y Kamarr con 170
+2012 | pts | M=155.5 P=152.5 O=148.5 | elo12 | Marí Marí acumuló 155,50 puntos, Papelitos 152,50 y O'Bahia 148,50
+2014 | pts | K=127.25 P=116.75 O=113.25 | nue14 | logró 127,25 puntos. Le siguieron Papelitos con 116,75 y O Bahía con 113, 25
+2017 | pts | A=102 M=99 K=91.75 | mun17 | 102 puntos para Ará Yeví, 99 para Marí Marí y 91,75 puntos para Kamarr
+2023 | pts | P=202 M=188.25 K=187.5 O=185.75 A=180.5 | ent23 | 202 puntos, segunda quedó Marí Marí con 188,25, el tercer lugar fue de Kamarr con 187,50; cuarto fue O’Bahía con 185,75 y el quinto lugar quedó para Ará Yeví con 180,50
+2012 | Batucada | P=38 | elo12 | la batucada de Papelitos, dirigida por Martín Piaggio fue elegida como la mejor, con un total de 38 puntos
+2012 | Pasista | O=37 | elo12 | la pasista del club Pescadores, Yolanda Reis se llevó el premio con 37 puntos
+2012 | Música | P=43 | elo12 | “Alma Carnavalera” dirigidos por Titi Pauletti quienes se posicionaron con 43 puntos
+2014 | Música | K=58 | nue14 | también ganó Kamarr con su orquesta Toque de Samba con 58 puntos
+2017 | Batucada | A=26 K=26 | mun17 | Empate entre Kamarr y Ará Yeví con 26 puntos
+2017 | Música | A=47 | mun17 | Alma Carnavalera de Ará Yeví resultó ganadora con 47 puntos
+2020 | Carrozas | A=78 | car20 | Ará Yevi sumó 78 puntos, Papelitos tuvo 77 y O'Bahía 70.5
+2023 | Vestuario | P=98 | ent23 | Papelitos se impuso en Vestuario con 98 puntos
+2023 | Desfile | P=48.5 | ent23 | en Desfile, Papelitos sumó 48.5 puntos

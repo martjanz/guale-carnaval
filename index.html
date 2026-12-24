@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Carnaval de Gualeguaychú</title>
+<meta name="claude:search" content="Archivo interactivo del Carnaval de Gualeguaychú (Carnaval del País), de 1978 a 2026. Se elige un año en un espaldar de plumas o una comparsa, y se ven temáticas, ganadora, puntajes, reina y premios por rubro, con sus fuentes. Fondo violeta oscuro con colores de comparsa. También sirve como historial de campeonas y buscador de temas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0b30;--alt:#3a1242;--ink:#fff4e6;--soft:#d9bfd9;--line:#6a3b72;--ac:#ffe45c;--M:#ff5a55;--P:#86d6fa;--K:#8d9bff;--O:#35d0a2;--A:#ffa733;--X:#a68bab}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.anio{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:16px;margin:0 0 8px}
+p{margin:0;max-width:68ch}a{color:var(--ac)}ul{margin:0;padding:0;list-style:none}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}.alt{background:var(--alt)}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;padding:8px 14px}
+button{cursor:pointer}select,input{background:var(--bg);font-size:16px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.soft{color:var(--soft)}.small{font-size:14px}
+header{padding-bottom:0!important}
+header p{margin-top:12px}
+#fan{display:block;width:100%;max-width:1000px;height:auto;margin:8px auto 0;overflow:visible}
+#fan a{cursor:pointer}#fan .v{transition:opacity .15s}#fan a:hover .v{opacity:.75}
+#fan a:focus{outline:none}#fan a:focus-visible .v{stroke:var(--ac);stroke-width:4}
+#fan text{font-family:Shrikhand,Georgia,serif;fill:var(--ink);text-anchor:middle}
+.clave{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-block:16px 24px}
+.clave button,.tabs button{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+i.d{width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--c);flex:none;display:inline-block}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.nav select{font-weight:800}
+.top{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 32px;align-items:end;padding-bottom:24px}
+.anio{font-size:clamp(72px,13vw,150px);color:var(--c)}
+.gana{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px}
+.fila{border-top:1px solid var(--line);padding:14px 0}
+.fila b.t{font-size:19px;line-height:1.25;display:block}
+.cab{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.cab span:first-child{color:var(--c);font-weight:800}
+.pts{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.barra{height:8px;background:var(--bg);border-radius:4px;margin-top:8px}.barra span{display:block;height:100%;width:var(--w);background:var(--c);border-radius:4px}
+.premio{border-top:1px solid var(--line);padding:12px 0}.premio li{margin-top:2px}.premio li b{color:var(--c)}
+.pend{border:1px dashed var(--soft);border-radius:8px;padding:12px 16px;margin-top:8px}.pend li{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.huecos{margin-top:20px}.huecos li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 20px}.huecos div{display:flex;flex-wrap:wrap;gap:8px}.huecos button{border-style:dashed;border-color:var(--soft);padding:6px 12px;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.huecos li{grid-template-columns:minmax(0,1fr)}}
+.notas{margin-top:24px}.notas li{padding:4px 0;max-width:75ch}
+details{margin-top:20px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}summary::before{content:"+";width:1.2em}details[open]>summary::before{content:"–"}details li{padding:4px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-block:20px}
+.tabs button[aria-pressed=true]{background:var(--c);color:#1c0620;border-color:var(--c)}.tabs [aria-pressed=true] i.d{background:#1c0620}
+.ficha{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:20px;padding-bottom:20px}
+.num{font-size:44px;font-weight:800;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.lista{columns:2;column-gap:32px}.lista li{break-inside:avoid}
+.lista button{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;text-align:start;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 4px;align-items:baseline}
+.lista button:hover{background:#ffffff14}.lista .y{font-weight:800;font-variant-numeric:tabular-nums}
+.copa{background:var(--c);color:#1c0620;font-weight:800;font-size:13px;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.filtros{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-block:20px 8px}label{font-weight:600;font-size:14px;display:grid;gap:4px}
+@media(max-width:480px){.clave button{padding:6px 10px;font-size:14px}}
+@media(max-width:760px){.top,.cols{grid-template-columns:minmax(0,1fr)}.lista{columns:1}.ficha{grid-template-columns:repeat(3,minmax(0,1fr))}.ficha p{grid-column:1/-1}.filtros{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="band">
+  <h1>Carnaval de Gualeguaychú, año por año</h1>
+  <p>Cada pluma es una edición, de 1978 a 2026, con el color de la comparsa que ganó. Tocá una para ver sus temáticas, puntajes y premios.</p>
+  <svg id="fan" viewBox="0 0 1000 520" role="group" aria-label="Ediciones del carnaval, por ganadora"></svg>
+  <div class="clave" id="clave" role="group" aria-label="Títulos por comparsa"></div>
+</header>
+<main>
+<section class="band alt" id="edicion" aria-label="Edición elegida"><div class="nav">
+  <button id="prev" type="button">Anterior</button><select id="anio" aria-label="Elegir año"></select><button id="next" type="button">Siguiente</button></div>
+  <div id="ed" aria-live="polite"></div></section>
+<section class="band" id="comparsas"><h2>Comparsa por comparsa</h2><div class="tabs" id="tabs"></div><div id="comp"></div></section>
+<section class="band alt" id="buscar"><h2>Buscar temas, personas y premios</h2>
+  <div class="filtros"><label for="q">Palabra o nombre<input id="q" type="search" placeholder="Butteri, luna, Candela Gómez" autocomplete="off"></label>
+  <label for="rubro">Qué mostrar<select id="rubro"></select></label></div>
+  <p class="soft small" id="cuenta" role="status"></p><ul class="lista" id="res"></ul></section>
+<section class="band" id="datos"><h2>Qué tan completos están los datos</h2>
+  <div class="cols" style="margin-top:20px"><div><p id="cob"></p><p style="margin-top:12px">Los temas de 1981 a 2020 salen casi por completo de un blog de aficionados, El Carnaval se vive así. Las ganadoras coinciden en Wikipedia, El Día y R2820. Cuando dos fuentes se contradicen, la edición lo aclara en sus notas.</p></div>
+  <div><p>De 1978 a 1980 eran corsos barriales y solo encontramos el tema de la ganadora. El reglamento y los rubros cambiaron con los años, así que los puntajes sirven para comparar dentro de una edición, no entre ediciones.</p><p class="soft small" style="margin-top:12px" id="act"></p></div></div>
+  <h3 style="margin-top:32px">Qué falta completar</h3><p class="soft">Estos años tienen al menos un dato pendiente. Tocá un período para ver su primera edición.</p><ul class="huecos" id="huecos"></ul></section>
+</main>
+<script src="datos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),C=DATOS.comparsas,E=DATOS.ediciones,F=DATOS.fuentes;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nom=k=>C[k]?C[k].n:k,col=k=>`--c:var(--${C[k]?k:'X'})`,num=n=>n.toLocaleString('es-AR');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'');
+const ed=y=>E.find(e=>e.y===y),orden=e=>e.pos||Object.keys(e.temas).sort((a,b)=>e.pts?(e.pts[b]||0)-(e.pts[a]||0):(b===e.g)-(a===e.g));
+let anio=2026,comp='M';
+
+// Espaldar: una pluma por edición
+const n=E.length,plumas=E.map((e,i)=>{const a=-93+186*i/(n-1),l=i%2?345:405;
+  return `<a href="#${e.y}" data-y="${e.y}" aria-label="${e.y}: ${e.g?nom(e.g):'sin carnaval'}"><title>${e.y}: ${e.g?esc(nom(e.g)):'sin carnaval'}</title><g transform="translate(500 470) rotate(${a.toFixed(2)})"><g class="v" style="${col(e.g)}"><path d="M0-90C-5-${l*.6|0}-21-${l*.8|0}-13-${l-14}Q0-${l+16} 13-${l-14}C21-${l*.8|0} 5-${l*.6|0} 0-90Z" fill="var(--c)"${e.g?'':' fill-opacity=".35"'} stroke="var(--bg)" stroke-width="1.5"/><path d="M0-90V-${l-26}" stroke="var(--bg)" stroke-opacity=".45" stroke-width="1.5"/><ellipse cy="-${l-24}" rx="6" ry="11" fill="var(--bg)" fill-opacity=".55"/></g></g></a>`});
+$('fan').innerHTML=[...plumas.filter((_,i)=>!(i%2)),...plumas.filter((_,i)=>i%2)].join('')+
+ `<path d="M392 520Q388 372 500 362Q612 372 608 520Z" fill="var(--ac)"/><path d="M408 520Q406 388 500 378Q594 388 592 520Z" fill="var(--alt)"/>${[-62,-31,0,31,62].map(a=>`<circle cx="${500+100*Math.sin(a*Math.PI/180)}" cy="${470-100*Math.cos(a*Math.PI/180)}" r="8" fill="#e0287d" stroke="var(--bg)" stroke-width="2"/>`).join('')}<text id="fy" x="500" y="462" font-size="50"></text><text id="fg" x="500" y="495" font-size="21"></text>`;
+const titulos=k=>E.filter(e=>e.g===k).length;
+const porTitulos=Object.keys(C).sort((a,b)=>titulos(b)-titulos(a));
+$('clave').innerHTML='<span style="align-self:center;font-weight:600">Títulos</span>'+porTitulos.map(k=>`<button type="button" data-k="${k}" style="${col(k)}"><i class="d"></i>${C[k].n}: ${titulos(k)}</button>`).join('');
+$('anio').innerHTML=E.map(e=>`<option>${e.y}</option>`).reverse().join('');
+
+function verAnio(y){anio=y;const e=ed(y);$('anio').value=y;$('prev').disabled=y===E[0].y;$('next').disabled=y===E.at(-1).y;
+  $('fy').textContent=y;$('fg').textContent=e.g?nom(e.g):'sin carnaval';
+  document.querySelectorAll('#fan a').forEach(a=>{const s=+a.dataset.y===y;a.querySelector('path').setAttribute('stroke',s?'var(--ink)':'var(--bg)');a.querySelector('path').setAttribute('stroke-width',s?5:1.5);s?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+  const max=e.pts&&e.pts[e.g],falta=DATOS.pendientes(e);
+  const filas=orden(e).map((k,i)=>`<li class="fila" style="${col(k)}"><div class="cab"><span>${e.pts?.[k]||e.pos?(e.pts?1+orden(e).filter(x=>e.pts[x]>e.pts[k]).length:i+1)+'.º ':''}${C[k].n}</span>${e.pts?.[k]?`<span class="pts">${num(e.pts[k])} puntos</span>`:k===e.g?'<span class="copa">Ganadora</span>':'<span class="soft small">Puntaje pendiente</span>'}</div><b class="t">${e.temas[k]?esc(e.temas[k]):'<span class="soft">Tema pendiente</span>'}</b>${e.sobre?.[k]?`<p class="soft">${esc(e.sobre[k])}</p>`:''}<p class="soft small">Dirección: ${e.dir?.[k]?esc(e.dir[k]):'pendiente'}</p>${e.pts?.[k]?`<div class="barra"><span style="--w:${(e.pts[k]/max*100).toFixed(2)}%"></span></div>`:''}</li>`).join('');
+  const premios=[...(e.reina?[{r:'Reina del carnaval',g:[e.reina]}]:[]),...(e.premios||[])].map(p=>`<div class="premio"><h3 style="margin:0">${p.r}${p.g.length>1?' <span class="soft small">(compartido)</span>':''}</h3><ul>${p.g.map(([k,q,s])=>`<li style="${col(k)}"><b>${esc(nom(k))}</b>${q?', '+esc(q):''}${s?` <span class="soft small">${num(s)} puntos</span>`:''}</li>`).join('')}</ul></div>`).join('');
+  $('ed').innerHTML=`<div class="top" style="${col(e.g)}"><div class="anio">${y}</div><div>${e.g?`<p class="soft">Ganó ${C[e.g].n}, del ${C[e.g].club}, con</p><p class="gana">${esc(e.temas[e.g])}</p>`:'<p class="gana">No hubo carnaval</p>'}</div></div>
+  ${e.g?`<div class="cols"><div><h3>Comparsas y temáticas</h3><ul>${filas}</ul></div><div><h3>Premios por rubro</h3>${premios}${falta.rubros.length?`<div class="pend"><h3 style="margin:0">Por completar</h3><ul>${falta.rubros.map(r=>`<li><span>${r}</span><span class="soft">pendiente</span></li>`).join('')}</ul>${e.premios?'':'<p class="soft small">Los rubros cambiaron con los años: puede que alguno no se entregara en esta edición.</p>'}</div>`:''}</div></div>`:''}
+  ${e.notas?`<div class="notas"><h3>Notas</h3><ul>${e.notas.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
+  <details><summary>Fuentes de esta edición (${e.f.length})</summary><ul>${e.f.map(f=>`<li><a href="${F[f][1]}" target="_blank" rel="noopener">${esc(F[f][0])}</a>${e.sinLeer?.includes(f)?' <span class="soft small">(vista solo en resumen de búsqueda)</span>':''}</li>`).join('')}</ul></details>`}
+
+function verComp(k){comp=k;const p=E.filter(e=>k in e.temas),g=p.filter(e=>e.g===k),r=E.filter(e=>e.reina?.[0]===k);
+  $('tabs').innerHTML=Object.keys(C).map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}" style="${col(x)}"><i class="d"></i>${C[x].n}</button>`).join('');
+  $('comp').innerHTML=`<div class="ficha" style="${col(k)}"><p><b>${C[k].club}.</b> ${C[k].sobre}</p>${[[g.length,'títulos'],[p.length,'participaciones'],[r.length,'reinas']].map(([v,t])=>`<div><div class="num">${v}</div><span class="small">${t}</span></div>`).join('')}</div>
+  <ul class="lista">${p.slice().reverse().map(e=>fila(e.y,e.temas[k]||'Tema pendiente',k,e.g===k?'Ganó':'')).join('')}</ul>`}
+const fila=(y,t,k,copa,sub)=>`<li><button type="button" data-y="${y}" style="${col(k)}"><span class="y">${y}</span><span>${esc(t)}${sub?`<br><span class="small" style="color:var(--c);font-weight:600">${esc(sub)}</span>`:''}</span>${copa?`<span class="copa">${copa}</span>`:''}</button></li>`;
+
+// Índice de búsqueda
+const I=[];for(const e of E){for(const k in e.temas)I.push({y:e.y,k,r:'Temáticas',t:e.temas[k]||'Tema pendiente',s:nom(k)+(e.dir?.[k]?', dirección de '+e.dir[k]:''),x:e.sobre?.[k]||'',copa:e.g===k?'Ganó':''});
+  if(e.reina)I.push({y:e.y,k:e.reina[0],r:'Reina',t:e.reina[1],s:'Reina, '+nom(e.reina[0])});
+  for(const p of e.premios||[])for(const[k,q]of p.g)I.push({y:e.y,k,r:p.r,t:q||nom(k),s:q?p.r+', '+nom(k):p.r})}
+const rubros=[...new Set(I.map(x=>x.r))];
+$('rubro').innerHTML='<option value="">Todo</option><option value="*">Temáticas ganadoras</option>'+rubros.map(r=>`<option>${r}</option>`).join('');$('rubro').value='*';
+function buscar(){const q=norm($('q').value.trim()).split(/\s+/),r=$('rubro').value;
+  const s=I.filter(x=>(!r||(r==='*'?x.copa:x.r===r))&&q.every(w=>norm([x.y,x.t,x.s,x.x].join(' ')).includes(w))).sort((a,b)=>b.y-a.y);
+  $('cuenta').textContent=s.length?`${s.length} ${s.length===1?'resultado':'resultados'}`:'Sin resultados. Probá con otra palabra o elegí “Todo”.';
+  $('res').innerHTML=s.map(x=>fila(x.y,x.t,x.k,r==='*'?'':x.copa,x.s)).join('')}
+
+const ir=(id)=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const poner=(h,id)=>{history.replaceState(null,'','#'+h);ruta();if(id)ir(id)};
+function ruta(){const h=location.hash.slice(1),k=Object.keys(C).find(x=>C[x].id===h);if(ed(+h))verAnio(+h);else if(k)verComp(k);return k}
+$('fan').addEventListener('click',ev=>{const a=ev.target.closest('a');if(a){ev.preventDefault();poner(a.dataset.y,'edicion')}});
+$('clave').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)poner(C[b.dataset.k].id,'comparsas')});
+$('tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){poner(C[b.dataset.k].id);$('tabs').querySelector('[aria-pressed=true]').focus()}});
+for(const i of['comp','res','huecos'])$(i).addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)poner(b.dataset.y,'edicion')});
+$('anio').addEventListener('change',()=>poner($('anio').value));$('prev').addEventListener('click',()=>poner(anio-1));$('next').addEventListener('click',()=>poner(anio+1));
+$('q').addEventListener('input',buscar);$('rubro').addEventListener('change',buscar);
+addEventListener('hashchange',()=>{if(ruta())ir('comparsas')});
+const act=E.filter(e=>e.g),sin=E.flatMap(e=>Object.values(e.temas)).filter(t=>!t).length;
+$('cob').textContent=`Están la ganadora y la reina de las ${act.length} ediciones disputadas, y ${I.filter(x=>x.r==='Temáticas').length-sin} temáticas; faltan ${sin}, todas de O’Bahía. Hay puntajes de ${E.filter(e=>e.pts).length} ediciones y premios por rubro de ${E.filter(e=>e.premios).length}, algunos parciales, todos desde ${Math.min(...E.filter(e=>e.premios).map(e=>e.y))}.`;
+// Años con pendientes, agrupados en períodos corridos
+const P=act.map(e=>[e.y,DATOS.pendientes(e)]),lista=f=>{const t=[];for(const[y,p]of P)if(f(p)){const u=t.at(-1);u&&(u[1]===y-1||u[1]===2020&&y===2022)?u[1]=y:t.push([y,y])}return t.map(([a,b])=>`<button type="button" data-y="${a}">${a===b?a:a+' a '+b}</button>`).join('')};
+$('huecos').innerHTML=[['Temáticas',p=>p.temas.length],['Dirección',p=>p.dir.length],['Puntajes',p=>p.pts.length],...DATOS.rubrosBase.map(r=>[r,p=>p.rubros.includes(r)])].map(([t,f])=>[t,lista(f)]).filter(x=>x[1]).map(([t,b])=>`<li><b>${t}</b><div>${b}</div></li>`).join('');
+$('act').textContent='Datos reunidos el '+DATOS.actualizado+'.';
+verAnio(anio);verComp(comp);buscar();if(ruta())ir('comparsas');
+}
+</script></body></html>
