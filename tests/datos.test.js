@@ -9,7 +9,7 @@ const activas = D.ediciones.filter(e => !e.suspendida);
 
 // Diferencias a propósito con el blog: erratas corregidas o título tomado de otra fuente.
 const CORREGIDOS = {
-  '1981K': 'erratas', '1982M': 'Victoria Regia', '1987M': 'ópera', '1988M': 'veneciana', '1992K': 'Nippur', '1995A': 'palabra repetida',
+  '1981K': 'erratas', '1982M': 'Victoria Regia', '1987M': 'ópera', '1988M': 'veneciana', '1990O': 'el blog no lo tiene; sale de un video', '1992K': 'Nippur', '1995A': 'palabra repetida',
   '1997P': 'título según Máxima y Wikipedia', '1999O': 'hechicera', '2002K': 'plenilunio', '2003M': 'Bio II según página de ganadoras',
   '2004A': 'dioses', '2008O': 'abreviado', '2009M': 'grafía de Infoeme', '2010A': 'completo según Wikipedia', '2014O': 'homo ludens',
   '2016O': 'picó', '2018A': 'singular según Análisis', '2019A': 'Bestias, no Egos'};
