@@ -35,6 +35,11 @@ test('participaciones y títulos coinciden con Wikipedia', () => {
     assert.deepEqual(ganadas, lista(tit), c); assert.equal(ganadas.length, +t);
   }
 });
+test('los títulos se cuentan en total y desde 1980; solo cambia Papelitos', () => {
+  const t = Object.fromEntries(Object.keys(D.comparsas).map(k => [k, Object.values(D.titulos(k))]));
+  assert.deepEqual(t, {M: [22, 22], P: [14, 12], K: [3, 3], O: [4, 4], A: [5, 5]});
+  for (const y of [1978, 1979]) assert.ok(ed(y).notas.some(n => n.startsWith('Título discutido')), y);
+});
 test('los temas de 1981 a 2020 coinciden con el blog', () => {
   const alias = [['MARIMARI', 'M'], ['PAPELITOS', 'P'], ['KAMARR', 'K'], ['OBAHIA', 'O'], ['ARAYEVI', 'A']];
   let n = 0;

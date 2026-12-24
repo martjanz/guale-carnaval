@@ -82,7 +82,7 @@ details{margin-top:20px}summary{cursor:pointer;min-height:44px;display:flex;alig
   <p class="soft small" id="cuenta" role="status"></p><ul class="lista" id="res"></ul></section>
 <section class="band" id="datos"><h2>Qué tan completos están los datos</h2>
   <div class="cols" style="margin-top:20px"><div><p id="cob"></p><p style="margin-top:12px">Los temas de 1981 a 2020 salen casi por completo de un blog de aficionados, El Carnaval se vive así. Las ganadoras coinciden en Wikipedia, El Día y R2820. Cuando dos fuentes se contradicen, la edición lo aclara en sus notas.</p></div>
-  <div><p>De 1978 a 1980 eran corsos barriales y solo encontramos el tema de la ganadora. El reglamento y los rubros cambiaron con los años, así que los puntajes sirven para comparar dentro de una edición, no entre ediciones.</p><p class="soft small" style="margin-top:12px" id="act"></p></div></div>
+  <div><p>De 1978 a 1980 solo encontramos el tema de la ganadora. Los títulos de Papelitos de 1978 y 1979 están en discusión: hay quienes cuentan el carnaval moderno desde 1980. Por eso mostramos el total y también los ganados desde ese año. El reglamento y los rubros cambiaron con los años, así que los puntajes sirven para comparar dentro de una edición, no entre ediciones.</p><p class="soft small" style="margin-top:12px" id="act"></p></div></div>
   <h3 style="margin-top:32px">Qué falta completar</h3><p class="soft">Estos años tienen al menos un dato pendiente. Tocá un período para ver su primera edición.</p><ul class="huecos" id="huecos"></ul></section>
 </main>
 <script src="datos.js"></script>
@@ -100,9 +100,9 @@ const n=E.length,plumas=E.map((e,i)=>{const a=-93+186*i/(n-1),l=i%2?345:405;
   return `<a href="#${e.y}" data-y="${e.y}" aria-label="${e.y}: ${e.g?nom(e.g):'sin carnaval'}"><title>${e.y}: ${e.g?esc(nom(e.g)):'sin carnaval'}</title><g transform="translate(500 470) rotate(${a.toFixed(2)})"><g class="v" ${col(e.g)}><path d="M0-90C-5-${l*.6|0}-21-${l*.8|0}-13-${l-14}Q0-${l+16} 13-${l-14}C21-${l*.8|0} 5-${l*.6|0} 0-90Z" fill="var(--f)"${e.g?'':' fill-opacity=".35"'} stroke="var(--b)" stroke-width="1.5"/><path d="M0-90V-${l-26}" stroke="var(--s)" stroke-width="2"/><ellipse cy="-${l-24}" rx="8" ry="18" fill="var(--s)"/></g></g></a>`});
 $('fan').innerHTML=[...plumas.filter((_,i)=>!(i%2)),...plumas.filter((_,i)=>i%2)].join('')+
  `<path d="M392 520Q388 372 500 362Q612 372 608 520Z" fill="var(--ac)"/><path d="M408 520Q406 388 500 378Q594 388 592 520Z" fill="var(--alt)"/>${[-62,-31,0,31,62].map(a=>`<circle cx="${500+100*Math.sin(a*Math.PI/180)}" cy="${470-100*Math.cos(a*Math.PI/180)}" r="8" fill="#e0287d" stroke="var(--bg)" stroke-width="2"/>`).join('')}<text id="fy" x="500" y="462" font-size="50"></text><text id="fg" x="500" y="495" font-size="21"></text>`;
-const titulos=k=>E.filter(e=>e.g===k).length;
+const titulos=k=>DATOS.titulos(k).total,desde80=k=>{const t=DATOS.titulos(k);return t.desde1980<t.total?` (${t.desde1980} desde 1980)`:''};
 const porTitulos=Object.keys(C).sort((a,b)=>titulos(b)-titulos(a));
-$('clave').innerHTML='<span style="align-self:center;font-weight:600">Títulos</span>'+porTitulos.map(k=>`<button type="button" data-k="${k}" ${col(k)}><i class="d"></i>${C[k].n}: ${titulos(k)}</button>`).join('');
+$('clave').innerHTML='<span style="align-self:center;font-weight:600">Títulos</span>'+porTitulos.map(k=>`<button type="button" data-k="${k}" ${col(k)}><i class="d"></i>${C[k].n}: ${titulos(k)}${desde80(k)}</button>`).join('');
 $('anio').innerHTML=E.map(e=>`<option>${e.y}</option>`).reverse().join('');
 
 function verAnio(y){anio=y;const e=ed(y);$('anio').value=y;$('prev').disabled=y===E[0].y;$('next').disabled=y===E.at(-1).y;
@@ -118,7 +118,7 @@ function verAnio(y){anio=y;const e=ed(y);$('anio').value=y;$('prev').disabled=y=
 
 function verComp(k){comp=k;const p=E.filter(e=>k in e.temas),g=p.filter(e=>e.g===k),r=E.filter(e=>e.reina?.[0]===k);
   $('tabs').innerHTML=Object.keys(C).map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}" ${col(x)}><i class="d"></i>${C[x].n}</button>`).join('');
-  $('comp').innerHTML=`<div class="ficha" ${col(k)}><p><b>${C[k].club}.</b> ${C[k].sobre}</p>${[[g.length,'títulos'],[p.length,'participaciones'],[r.length,'reinas']].map(([v,t])=>`<div><div class="num">${v}</div><span class="small">${t}</span></div>`).join('')}</div>
+  $('comp').innerHTML=`<div class="ficha" ${col(k)}><p><b>${C[k].club}.</b> ${C[k].sobre}</p>${[[g.length,'títulos'+desde80(k)],[p.length,'participaciones'],[r.length,'reinas']].map(([v,t])=>`<div><div class="num">${v}</div><span class="small">${t}</span></div>`).join('')}</div>
   <ul class="lista">${p.slice().reverse().map(e=>fila(e.y,e.temas[k]||'Tema pendiente',k,e.g===k?'Ganó':'')).join('')}</ul>`}
 const fila=(y,t,k,copa,sub)=>`<li><button type="button" data-y="${y}" ${col(k)}><span class="y">${y}</span><span>${esc(t)}${sub?`<br><span class="small" style="color:var(--c);font-weight:600">${esc(sub)}</span>`:''}</span>${copa?`<span class="copa">${copa}</span>`:''}</button></li>`;
 
